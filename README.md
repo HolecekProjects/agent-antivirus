@@ -164,7 +164,7 @@ State lives in `~/.agent-antivirus/` (override with `AGENT_AV_HOME`):
 - `cache.json`: per-file results keyed by content hash.
 
 Recommended flow: run `--installed --min MEDIUM` → review every HIGH/CRITICAL → then `--install-hook`.
-The hook saves the baseline, and from then on it reports **only new** HIGH+ findings at startup. It always exits 0
+If no baseline exists yet, `--install-hook` saves one; an existing baseline is never changed by it. From then on it reports **only new** HIGH+ findings at startup. It always exits 0
 and never blocks Claude Code.
 
 - **Plugin:** the hook ships in `hooks/hooks.json` and runs `scan.py --plugin-hook` via `${CLAUDE_PLUGIN_ROOT}`.

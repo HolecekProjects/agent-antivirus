@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-04
+
+### Fixed
+- `--install-hook` no longer rewrites or extends an existing `baseline.json`. Re-running it (or switching
+  from the standalone skill to the plugin hook) used to silently accept every current finding, including ones
+  nobody had reviewed. A baseline is now created only when none exists; new findings are accepted explicitly
+  with `--installed --update-baseline`.
+- `--help` crashed with `UnicodeEncodeError` on non-UTF-8 consoles (English Windows, cp1252/cp437).
+
 ## [1.0.0] - 2026-12-04
 
 First public release.
@@ -36,4 +45,5 @@ First public release.
 - Baseline with `--new-only`; hash-bound `ignore.txt` with `--pin-ignores`; per-file cache.
 - JSON and SARIF 2.1.0 output.
 
+[1.0.1]: https://github.com/HolecekProjects/agent-antivirus/releases/tag/v1.0.1
 [1.0.0]: https://github.com/HolecekProjects/agent-antivirus/releases/tag/v1.0.0

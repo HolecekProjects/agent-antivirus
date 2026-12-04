@@ -1,6 +1,6 @@
 {
   "name": "agent-antivirus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Antivirus for Claude: scan skills, plugins, hooks and MCP servers before installing them (static heuristics, Python stdlib only). Optional SessionStart check of installed items, off by default.",
   "author": {
     "name": "HolecekProjects",

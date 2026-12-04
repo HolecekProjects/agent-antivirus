@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Static pre-install scanner for Claude skills, plugins, hooks and MCP servers.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {

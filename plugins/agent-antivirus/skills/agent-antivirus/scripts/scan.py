@@ -44,7 +44,7 @@ import zipfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SEVERITIES = ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
 RANK = {s: i for i, s in enumerate(SEVERITIES)}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", ".mypy_cache", ".pytest_cache"}
@@ -2470,6 +2470,11 @@ def _write_settings(path: Path, original_exists: bool, data: dict) -> str | None
 
 
 def _save_hook_baseline() -> int:
+    if (av_home() / "baseline.json").is_file() and load_baseline():
+        # Existující baseline obsahuje ručně schválené nálezy – nikdy ji tiše nepřepisuj ani nedoplňuj.
+        print(f"   Baseline už existuje ({av_home() / 'baseline.json'}) – nechávám ji beze změny.")
+        print("   Nové nálezy projdi přes `--installed --new-only` a schval je `--installed --update-baseline`.")
+        return 0
     print("   Ukládám baseline nainstalovaných věcí (může chvíli trvat)…")
     reports = scan_installed(use_cache=True)
     old = load_baseline()

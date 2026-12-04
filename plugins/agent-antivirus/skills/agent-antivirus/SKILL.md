@@ -97,7 +97,7 @@ Stav je v `~/.agent-antivirus/` (lze přesměrovat proměnnou `AGENT_AV_HOME`):
 
 **Nejdřív review, až potom hook**, jinak baseline schválí naslepo vše, co v systému už je:
 1. `--installed --min MEDIUM` → projdi HIGH/CRITICAL → odinstaluj nebezpečné, výjimky zapiš do `ignore.txt`.
-2. `--install-hook`: uloží baseline a zapne kontrolu při startu Claude Code.
+2. `--install-hook`: zapne kontrolu při startu Claude Code; baseline uloží jen tehdy, když ještě žádná není (existující nikdy nepřepíše).
    - **V pluginu** je hook v `hooks/hooks.json` a ve výchozím stavu nic nedělá. `--install-hook` jen vytvoří značku `~/.agent-antivirus/plugin-hook-enabled`, `settings.json` nemění.
    - **Samostatný skill** (bez pluginu) zapíše hook do `~/.claude/settings.json` se zálohou původního souboru.
 3. Hook při startu hlásí jen **nové** nálezy HIGH+ oproti baseline, nikdy nespadne a vždy skončí s exit 0.

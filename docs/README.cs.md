@@ -154,7 +154,7 @@ Stav je v `~/.agent-antivirus/` (lze přesměrovat proměnnou `AGENT_AV_HOME`):
 - `cache.json`: výsledky podle hashe obsahu.
 
 Doporučený postup: `--installed --min MEDIUM` → projdi všechny HIGH/CRITICAL → teprve pak `--install-hook`.
-Hook uloží baseline a od té chvíle při startu hlásí **jen nové** nálezy HIGH+. Vždy skončí s kódem 0
+Pokud baseline ještě neexistuje, `--install-hook` ji uloží; existující baseline nikdy nemění. Od té chvíle při startu hlásí **jen nové** nálezy HIGH+. Vždy skončí s kódem 0
 a Claude Code nikdy nezablokuje.
 
 - **Plugin:** hook je v `hooks/hooks.json` a spouští `scan.py --plugin-hook` přes `${CLAUDE_PLUGIN_ROOT}`.
