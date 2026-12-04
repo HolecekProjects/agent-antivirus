@@ -2834,6 +2834,12 @@ def main(argv=None):
         hook_main()  # nikdy se nevrátí
     if argv is None and "--hook" in sys.argv[1:]:
         hook_main()  # nikdy se nevrátí
+    # UTF-8 ještě před argparse: --help obsahuje češtinu a konzole cp1252/cp437 by jinak spadla
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description="Antivir pro Claude skilly, pluginy, hooky a MCP servery.")
     ap.add_argument("targets", nargs="*",
                     help="složka, soubor, archiv, https://github.com/autor/repo, npm:balík@verze nebo pypi:balík==verze")
@@ -2857,11 +2863,6 @@ def main(argv=None):
     ap.add_argument("--version", action="version", version=f"agent-antivirus {VERSION}")
     a = ap.parse_args(argv)
 
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(encoding="utf-8", errors="replace")
-        except (AttributeError, ValueError):
-            pass
     if a.install_hook:
         return install_hook()
     if a.uninstall_hook:

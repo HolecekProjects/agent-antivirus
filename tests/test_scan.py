@@ -990,6 +990,20 @@ class TestMarkdownCompact(Sandbox):
         self.assertEqual(sum(1 for ln in md.splitlines() if ln.startswith("- `a.sh:")), 5)
 
 
+
+class TestLegacyConsole(unittest.TestCase):
+    """--help a --version nesmí spadnout na konzoli bez UTF-8 (anglický Windows: cp1252/cp437)."""
+
+    def test_help_on_cp1252_console(self):
+        for enc in ("cp1252", "cp437", "ascii"):
+            env = dict(os.environ, PYTHONIOENCODING=enc, PYTHONUTF8="0")
+            for arg in ("--help", "--version"):
+                # bez -I: izolovaný režim by PYTHONIOENCODING ignoroval (spouští se jen vlastní skript)
+                r = subprocess.run([sys.executable, "-B", str(SCAN_PY), arg], env=env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+                self.assertEqual(r.returncode, 0, f"{arg} @ {enc}: {r.stderr.decode('utf-8', 'replace')[-300:]}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 
