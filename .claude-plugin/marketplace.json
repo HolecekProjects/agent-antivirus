@@ -1,0 +1,20 @@
+{
+  "name": "agent-antivirus",
+  "owner": {
+    "name": "HolecekProjects",
+    "url": "https://github.com/HolecekProjects"
+  },
+  "metadata": {
+    "description": "Static pre-install scanner for Claude skills, plugins, hooks and MCP servers.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "agent-antivirus",
+      "source": "./plugins/agent-antivirus",
+      "description": "Scan a skill, plugin, hook or MCP server BEFORE you install it: prompt injection, tool poisoning, credential theft, exfiltration, persistence. Static heuristics, Python stdlib only.",
+      "category": "security",
+      "tags": ["security", "antivirus", "mcp", "skills", "plugins", "prompt-injection", "supply-chain"]
+    }
+  ]
+}

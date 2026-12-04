@@ -1,0 +1,82 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Tests
+        run: python -I -B -m unittest discover -s tests
+      - name: Check tag matches scanner version
+        run: |
+          v=$(python -I plugins/agent-antivirus/skills/agent-antivirus/scripts/scan.py --version | awk '{print $2}')
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != scanner $v"; exit 1; }
+      - name: Build skill zip (skill folder only, no tests)
+        run: python -I tools/build_zip.py dist/agent-antivirus.zip
+      - name: Checksum
+        run: cd dist && sha256sum agent-antivirus.zip > agent-antivirus.zip.sha256 && cat agent-antivirus.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-antivirus-zip
+          path: dist/
+
+  selfcheck:
+    # Scan the release zip with the scanner and validate the SARIF output.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent-antivirus-zip
+          path: dist/
+      - name: Scan release zip (SARIF)
+        run: |
+          set +e
+          python -I plugins/agent-antivirus/skills/agent-antivirus/scripts/scan.py dist/agent-antivirus.zip --sarif -o dist/selfcheck.sarif
+          code=$?
+          set -e
+          echo "scanner exit code: $code (0-3 = verdict, 4 = error)"
+          # the skill contains its own detection signatures, so findings are expected; only an error fails
+          test "$code" -le 3
+      - name: Validate SARIF
+        run: python -I tools/check_sarif.py dist/selfcheck.sarif
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selfcheck-sarif
+          path: dist/selfcheck.sarif
+
+  publish:
+    needs: [build, selfcheck]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent-antivirus-zip
+          path: dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: selfcheck-sarif
+          path: dist/
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/agent-antivirus.zip dist/agent-antivirus.zip.sha256 dist/selfcheck.sarif \
+            --title "agent-antivirus ${GITHUB_REF_NAME}" \
+            --notes "Skill zip for the Claude apps and manual install. See CHANGELOG.md. Claude Code users: install from the marketplace (see README)."

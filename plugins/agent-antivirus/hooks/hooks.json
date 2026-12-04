@@ -1,0 +1,17 @@
+{
+  "description": "agent-antivirus: optional check of installed skills/plugins/MCP at startup. Does nothing until enabled with `scan.py --install-hook`.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/skills/agent-antivirus/scripts/scan.py\" --plugin-hook; python -I \"${CLAUDE_PLUGIN_ROOT}/skills/agent-antivirus/scripts/scan.py\" --plugin-hook; cd .",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

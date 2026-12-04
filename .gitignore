@@ -1,0 +1,20 @@
+# build output
+dist/
+# Python
+__pycache__/
+*.py[co]
+.pytest_cache/
+.venv/
+# never commit scanner state or reports from your own machine
+.agent-antivirus/
+ignore.txt
+baseline.json
+cache.json
+*.sarif
+*.log
+report*.md
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

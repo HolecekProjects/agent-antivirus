@@ -1,0 +1,13 @@
+{
+  "name": "agent-antivirus",
+  "version": "1.0.0",
+  "description": "Antivirus for Claude: scan skills, plugins, hooks and MCP servers before installing them (static heuristics, Python stdlib only). Optional SessionStart check of installed items, off by default.",
+  "author": {
+    "name": "HolecekProjects",
+    "url": "https://github.com/HolecekProjects"
+  },
+  "homepage": "https://github.com/HolecekProjects/agent-antivirus",
+  "repository": "https://github.com/HolecekProjects/agent-antivirus",
+  "license": "MIT",
+  "keywords": ["security", "antivirus", "mcp", "skills", "plugins", "prompt-injection", "sarif"]
+}
